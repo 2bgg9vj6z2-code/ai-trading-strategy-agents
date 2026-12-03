@@ -192,6 +192,22 @@ atsa dashboard         # web leaderboard at http://127.0.0.1:8000
 Rules are readable expressions such as `rsi(close,14) < 30 and close > sma(close,200)`, so they port to any bot,
 exchange or language. A minimal integration is in [examples/bot_integration.py](examples/bot_integration.py).
 
+### Freqtrade paper path (dry-run only)
+
+A ready-made **paper / dry-run** bridge lives in [examples/freqtrade/](examples/freqtrade/). It copies
+`winners_latest.json` into Freqtrade and follows each winner's `signal_now` with `dry_run: true` (no live orders,
+no exchange secrets required). The strategy refuses to start if dry-run is disabled.
+
+```bash
+atsa demo
+python examples/freqtrade/sync_winners.py \
+  --source .atsa-demo/reports/winners_latest.json \
+  --freqtrade-dir /path/to/freqtrade --write-pairlist
+# then in Freqtrade: freqtrade trade -c user_data/config.atsa.paper.json --strategy AtsaWinnersStrategy
+```
+
+Details: [docs/FREQTRADE_PAPER.md](docs/FREQTRADE_PAPER.md) and [examples/freqtrade/README.md](examples/freqtrade/README.md).
+
 <img src="docs/assets/dashboard.png" alt="Web dashboard" width="100%">
 
 ---
